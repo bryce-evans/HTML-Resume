@@ -1,6 +1,6 @@
 /*
  Updated 3 June 23
- Education | Skills 
+ Education | Skills
  split in top row
 
  teal: (15, 57, 74)
@@ -55,7 +55,7 @@ html {
     /* has to be scroll, not auto */
 
     -webkit-overflow-scrolling: touch;
-    background-image: url("../watercolor-paper-light-2.jpg");
+    background-image: url("images/watercolor-paper-light-2.jpg");
     background-size: 600px;
     background-repeat: repeat;
 
