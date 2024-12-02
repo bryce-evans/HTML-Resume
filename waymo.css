@@ -24,27 +24,27 @@
  @property --link-hover-color {
     syntax: "<color>";
     inherits: false;
-    initial-value: #00e89d;
+    initial-value: rgb(0, 232, 157);
   }
 
   @property --primary-color-dark {
     syntax: "<color>";
     inherits: false;
     /* initial-value: rgb(10, 92, 200); */
-    initial-value: rgb(1, 112, 202);
+    initial-value: rgb(0, 98, 136);
   }
 
   @property --primary-color-light {
     syntax: "<color>";
     inherits: false;
     /* initial-value: rgb(0,120,240); */
-    initial-value: rgb(1, 137, 216);
+    initial-value: rgb(0, 144, 192);
   }
   
   @property --sidebar-color {
     syntax: "<color>";
     inherits: false;
-    initial-value: rgb(10,107,180);
+    initial-value: rgb(0, 107, 147);
   }
   
 
@@ -303,9 +303,8 @@ ul li::before {
     margin-top: 3px;
 
     /* Custom colors to overide the default blue. Generated with https://isotropic.co/tool/hex-color-to-css-filter/ */
-    filter: brightness(0) saturate(100%) invert(69%) sepia(99%) saturate(2024%) hue-rotate(110deg) brightness(99%) contrast(101%);
+    /* filter: brightness(0) saturate(100%) invert(69%) sepia(99%) saturate(2024%) hue-rotate(110deg) brightness(99%) contrast(101%); */
 }
-
 
 .updated-date {
     clear: both;
@@ -821,10 +820,6 @@ a[href^="#"]:after {
         height: 0.2em;
     }
 
-    /*a[href]:after {
-          content: "" !important;
-      }*/
-
     .rotated-sidebar:nth-child(3) {
         margin-left: 5em;
     }
@@ -854,7 +849,6 @@ a[href^="#"]:after {
     }
 
     .updated-date {
-        /* bottom: 0; */
         padding: 0;
         float: right;
         clear: none;    
