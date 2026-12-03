@@ -2,6 +2,11 @@
 
 A repo for building resumes using HTML.
 
+The resume content lives in `index.html`. Styles, contact reveal, and print-title
+behavior live in `assets/resume.css`, `assets/contact.js`, and `assets/print.js`.
+Images and fonts are kept in `assets/images/` and `assets/fonts/`; all asset URLs
+are relative so the site can be served at a domain root or under a subpath.
+
 Main features:
 * Responsive: page scales to all screen sizes.
 * Absolute control: unique styles for desktop, mobile, and printing.
