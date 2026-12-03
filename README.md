@@ -43,11 +43,30 @@ Contact values use XOR obfuscation to discourage basic text scrapers. This is no
 secrecy or encryption that protects against a determined scraper: the values,
 key, and decoder are public. Printing reveals both values.
 
-On the local preview, open the browser console and run `encryptText("new value",
-"k3y")`. Copy the returned array into `encryptedPhone` or `encryptedEmail` in
+Paste this authoring-only helper into the browser console; it is not shipped in
+the page runtime:
+
+```js
+function encodeContact(text, key = 'k3y') {
+    const codes = [];
+    for (let i = 0; i < text.length; i++) {
+        codes.push(text.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+    }
+    return codes;
+}
+
+encodeContact('123.456.7890');
+```
+
+Copy the returned array into `encodedPhone` or `encodedEmail` in
 `assets/contact.js`. Use a US phone number in `123.456.7890` format; the link adds
-country code `+1`. Reload and verify both the visible value and its `tel:` or
-`mailto:` destination. Do not save real contact values in the example above.
+country code `+1`. Reload and verify the visible value and its `tel:` or `mailto:`
+destination. Do not save real contact values in this example.
+
+Contact reveal requires JavaScript. Tab to “Show phone” or “Show email” and press
+Enter or Space; focus transfers to the revealed link. A first tap reveals the
+link without opening an app, and a second tap activates it. Hover-capable devices
+also reveal on hover. Printing reveals both contacts; they stay revealed afterward.
 
 ## Export a PDF
 
@@ -104,7 +123,7 @@ public URL changes.
 
 - Check the desktop layout and narrow screens (320 px and 375 px): no clipped
   text, overlapping headings/dates, or horizontal scrolling.
-- Reach contact controls with the keyboard and check mouse/touch behavior.
+- Check keyboard Enter/Space, mouse hover, and first-tap reveal without navigation.
 - Verify the phone/email destinations without accidentally calling or sending.
 - Export a PDF and check page count, all content, and selectable text.
 - Confirm the tab title is restored after printing or cancelling print.
