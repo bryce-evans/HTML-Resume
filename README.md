@@ -1,42 +1,78 @@
-## HTML Resume
+# Bryce Evans — HTML Resume
 
-A repo for building resumes using HTML.
+A static, build-free resume. Edit the HTML, CSS, and JavaScript directly; no package
+manager, generated content, or framework is required.
 
-The resume content lives in `index.html`. Styles, contact reveal, and print-title
-behavior live in `assets/resume.css`, `assets/contact.js`, and `assets/print.js`.
-Images and fonts are kept in `assets/images/` and `assets/fonts/`; all asset URLs
-are relative so the site can be served at a domain root or under a subpath.
+## Preview locally
 
-Main features:
-* Responsive: page scales to all screen sizes.
-* Absolute control: unique styles for desktop, mobile, and printing.
-* Encrypted Contact info: Have contact info part of your resume without web scrapers spamming you later.
+From the repository root, with Python 3 installed:
 
-### Why HTML?
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-HTML is a powerful tool for resumes with an advanced set of features not seen in any other option.
-* Web-first: Viewable - and editable - in any browser without complications of PDF. You can have navigation back buttons too!
-* Responsive: Styles are dynamic, so content always fits the screen.
-* Source Controlled: Allows quick diffs and tracking over time. 
+Open <http://127.0.0.1:8000/>. Stop the server with Ctrl+C. You can also open
+`index.html` directly, but use an HTTP preview to check deployment paths.
 
-* Customizable <i>and</i> readable: Quick and easy formatting, with cascading styles. 
-* Unparalleled LTS: Web has impossible to beat community backing with longer term support than any community (or even corporate) project can guarantee
-* Correct Instancing: HTML references source images correctly, whereas Word, InDesign, and others create unique copies. This matters when updating custom bullet SVGs - no updating 20 separate copies.
-* LaTeX is painful: Despite its popularity in academia, LaTeX is arguably a terrible choice here.
-  - Package support makes things difficult to port.
-  - Disputes between which package to use for images, e.g. `\usepackage{svg}`, `epsfig`, `epstopdf`, `graphicx` further complicate setup.
-  - Every resume I've seen fights with the LaTeX defaults, inching text pixel by pixel with `\vspace{0.1em}` everywhere.
-  - Challenging rotated text. LaTeX doesn't have a concept of heirarchical absolute vs relative positioning, so rotated vertical text either locks to one page position (therefore needing updates when text shifts), or locks to the text near it but needs lots of updating styles for other text blocks to move around it.
+## Where to edit
 
-#### Tool Comparison
-As a quick summary, HTML offers all of the options needed for modern resumes, whereas other tools lack:
-| Tool             | Cost      | Source Control|  Web Support  | Mobile Scaling  | Run Offline w/o Installation | Styling              |
-| --------         | -------   | :-------:     |  -------      | :-------:       | :-------:                    |:-------              |
-| MS Word          | ❌$70/yr  | ❌           | ❌pdf only    | ❌             | ❌                           |low-control WYSIWYG  | 
-| Adobe InDesign   | ❌$23/mo  | ❌           | ❌pdf only    | ❌             | ❌                           |high-control WYSIWYG | 
-| LaTeX            | ✅free    | ✅           | ❌pdf only    | ❌             | ❌                           |low-control code     | 
-| HTML             | ✅free    | ✅           | ✅native      | ✅             | ✅                           |high-control code    | 
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Resume content, links, metadata, and the manually maintained “Updated” date |
+| `assets/resume.css` | Typography, layout, mobile adjustments, and print styles |
+| `assets/contact.js` | Obfuscated phone/email values and contact reveal behavior |
+| `assets/print.js` | Suggested PDF filename through the document title during printing |
+| `assets/fonts/` | Local fonts |
+| `assets/images/` | Decorative images |
 
+Keep resume content in HTML and styles in the single, sectioned stylesheet. Use
+Git history for retired layouts rather than keeping duplicate templates.
 
-## Styles
-Over time, styles have changed from serif to sans fonts, two-col to single column, and darker more formal design to brighter colors. See `old_templates` for a variety of options.
+### Update contact details
+
+Contact values use XOR obfuscation to discourage basic text scrapers. This is not
+secrecy or encryption that protects against a determined scraper: the values,
+key, and decoder are public. Printing reveals both values.
+
+On the local preview, open the browser console and run `encryptText("new value",
+"k3y")`. Copy the returned array into `encryptedPhone` or `encryptedEmail` in
+`assets/contact.js`. Use a US phone number in `123.456.7890` format; the link adds
+country code `+1`. Reload and verify both the visible value and its `tel:` or
+`mailto:` destination. Do not save real contact values in the example above.
+
+## Export a PDF
+
+1. Open the local preview and wait for fonts to load.
+2. Print to PDF using Letter paper, portrait orientation, and 100% scale.
+3. Disable the browser's headers and footers; enable background graphics to keep
+   the colored section headings. Use the stylesheet's page margins when available.
+4. Check the preview before saving. The target is one complete page, including
+   publications, all four patents, contact details, and the “Updated” date.
+5. Save as `bryce-evans-cv.pdf`. The print script suggests this filename via the
+   document title; the browser controls whether it honors that suggestion.
+
+Do not hide overflowing content to force one page. If content grows, adjust the
+layout deliberately or allow another page. Keep generated PDFs outside the repo.
+
+## Publishing
+
+The repository remote is <https://github.com/bryce-evans/HTML-Resume>. The page
+metadata points to <https://bryce.me>, but this repository does not include a
+hosting configuration or automated deployment workflow. Do not assume a push
+updates the live site.
+
+Publish `index.html` and the complete `assets/` directory together to the chosen
+static host. Preserve their relative paths; the same files work at a domain root
+or under a subpath. No build command is needed. Update the page metadata if the
+public URL changes.
+
+## Before publishing
+
+- Check the desktop layout and narrow screens (320 px and 375 px): no clipped
+  text, overlapping headings/dates, or horizontal scrolling.
+- Reach contact controls with the keyboard and check mouse/touch behavior.
+- Verify the phone/email destinations without accidentally calling or sending.
+- Export a PDF and check page count, all content, and selectable text.
+- Confirm the tab title is restored after printing or cancelling print.
+- Check fonts and images when served under a subpath, not just at the domain root.
+- Review content, links, metadata, and the manually maintained update date.
