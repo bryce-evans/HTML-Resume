@@ -99,7 +99,8 @@ a:hover {
     color: var(--color-primary);
 }
 
-a:focus-visible {
+a:focus-visible,
+.contact-reveal:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
 }
@@ -155,22 +156,23 @@ aside p {
     margin: 0;
 }
 
-aside a {
+aside a,
+.contact-reveal {
     font-weight: 700;
     color: var(--color-text-light);
 }
 
-.tap-text {
-    display: none;
+.contact-reveal {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
 }
 
-@media (hover: none) and (pointer: coarse) {
-    .hover-text {
-        display: none;
-    }
-    .tap-text {
-        display: inline;
-    }
+.contact-reveal:hover {
+    color: var(--color-primary);
 }
 
 .main-container {
