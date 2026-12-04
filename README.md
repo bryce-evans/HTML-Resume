@@ -31,6 +31,9 @@ Git history for retired layouts rather than keeping duplicate templates.
 Use a named section for each resume category and a heading for each entry. Keep
 lists outside paragraphs, use `<time datetime="…">` for dates, and preserve the
 single `<main>` landmark and document language when editing the structure.
+The section grid stacks on narrow screens; entry headings and dates can wrap
+without overlapping. `.no-print` content remains visible on screen and is omitted
+only from the PDF.
 
 ### Update contact details
 
@@ -49,7 +52,8 @@ country code `+1`. Reload and verify both the visible value and its `tel:` or
 1. Open the local preview and wait for fonts to load.
 2. Print to PDF using Letter paper, portrait orientation, and 100% scale.
 3. Disable the browser's headers and footers; enable background graphics to keep
-   the colored section headings. Use the stylesheet's page margins when available.
+   the colored section headings. The stylesheet specifies 0.35-inch page margins;
+   use those margins rather than the browser's larger custom margins.
 4. Check the preview before saving. The target is one complete page, including
    publications, all four patents, contact details, and the “Updated” date.
 5. Save as `bryce-evans-cv.pdf`. The print script suggests this filename via the
