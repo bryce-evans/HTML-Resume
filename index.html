@@ -16,10 +16,10 @@
 
 <body>
     <div class="header-container">
-        <header class="wrapper clearfix">
+        <header class="resume-header wrapper">
             <div class="aside-container">
                 <aside aria-label="Contact information">
-                    <p><a href="https://bryce.me" data-link="bryce.me">bryce.me</a></p>
+                    <p><a href="https://bryce.me">bryce.me</a></p>
                     <p>
                         <a class="plain phone-obfuscated" href="javascript:void(0)">
                             <span class="hover-text">[hover for phone]</span>
@@ -27,7 +27,7 @@
                         </a>
                     </p>
                     <p>
-                        <a class="plain print-alt-link email-obfuscated" href="javascript:void(0)">
+                        <a class="plain email-obfuscated" href="javascript:void(0)">
                             <span class="hover-text">[hover for email]</span>
                             <span class="tap-text">[tap for email]</span>
                         </a>
@@ -39,18 +39,18 @@
         </header>
     </div>
     <main class="main-container">
-        <div class="main wrapper clearfix">
-            <div class="right-container">
+        <div class="wrapper">
+            <div class="resume-sections">
                 <section id="education" aria-labelledby="education-heading">
                     <h2 id="education-heading">Education</h2>
                     <div class="list">
                         <section>
                             <h3><a href="https://www.cornell.edu" target="_blank">Cornell University</a></h3>
-                            <div>
+                            <div class="degree">
                                 <p>M.Eng. Computer Science</p>
                                 <time datetime="2016">2016</time>
                             </div>
-                            <div>
+                            <div class="degree">
                                 <p>B.S. Computer Science</p>
                                 <time datetime="2015">2015</time>
                             </div>
@@ -60,12 +60,12 @@
                 <section id="skills" aria-labelledby="skills-heading">
                     <h2 id="skills-heading">Skills</h2>
                     <div class="list">
-                        <div>
-                            <section id="languages" class="section">
+                        <div class="skills-list">
+                            <section>
                                 <h3>Languages</h3>
                                 <p>Python • C/C++</p>
                             </section>
-                            <section id="tools" class="section">
+                            <section>
                                 <h3>Tools</h3>
                                 <p>PyTorch • TensorRT • UV • Docker</p>
                             </section>
@@ -76,8 +76,10 @@
                     <h2 id="experience-heading">Experience</h2>
                     <div class="list">
                         <section>
-                            <h3><a href="https://www.adobe.com" target="_blank">Adobe</a></h3>
-                            <span class="dates"><time datetime="2024">2024</time> - present</span>
+                            <div class="entry-heading">
+                                <h3><a href="https://www.adobe.com" target="_blank">Adobe</a></h3>
+                                <span class="dates"><time datetime="2024">2024</time> - present</span>
+                            </div>
                             <p><i>Sr. Machine Learning Software Engineer, 3D &amp; Video</i></p>
                             <p>3D Reconstruction Tech Lead</p>
                             <ul class="indent">
@@ -94,8 +96,10 @@
                             </ul>
                         </section>
                         <section>
-                            <h3><a href="https://www.verily.com" target="_blank">Verily</a></h3>
-                            <span class="dates"><time datetime="2021">2021</time> - <time datetime="2023">2023</time></span>
+                            <div class="entry-heading">
+                                <h3><a href="https://www.verily.com" target="_blank">Verily</a></h3>
+                                <span class="dates"><time datetime="2021">2021</time> - <time datetime="2023">2023</time></span>
+                            </div>
                             <p><i>Sr. Machine Learning Software Engineer, Surgical Devices</i></p>
                             <ul class="indent">
                                 <li>Used TensorRT, CUDA to reduce runtimes 22%-40% in several models for cholecystectomy (gallbladder removal) and colonoscopy.</li>
@@ -106,8 +110,10 @@
                             </ul>
                         </section>
                         <section>
-                            <h3><a href="https://www.getcruise.com" target="_blank">Cruise</a></h3>
-                            <span class="dates"><time datetime="2019">2019</time> - <time datetime="2021">2021</time></span>
+                            <div class="entry-heading">
+                                <h3><a href="https://www.getcruise.com" target="_blank">Cruise</a></h3>
+                                <span class="dates"><time datetime="2019">2019</time> - <time datetime="2021">2021</time></span>
+                            </div>
                             <p><i>Machine Learning Engineer, Vision</i></p>
                             <ul class="indent">
                                 <li>Trained SoTA 3D object detection model. Increased mAP 24% over production 2D detection model baseline.</li>
@@ -116,8 +122,10 @@
                             </ul>
                         </section>
                         <section>
-                            <h3><a href="https://www.zoox.com" target="_blank">Zoox</a></h3>
-                            <span class="dates"><time datetime="2017">2017</time> - <time datetime="2019">2019</time></span>
+                            <div class="entry-heading">
+                                <h3><a href="https://www.zoox.com" target="_blank">Zoox</a></h3>
+                                <span class="dates"><time datetime="2017">2017</time> - <time datetime="2019">2019</time></span>
+                            </div>
                             <p><i>Research Engineer, Vision</i></p>
                             <ul class="indent">
                                 <li>Trained, validated, deployed a multi-class embedding model. Increased mAP by over 20%, enabled night driving in busy scenes.</li>
@@ -125,8 +133,10 @@
                             </ul>
                         </section>
                         <section>
-                            <h3><a href="https://www.research.facebook.com" target="_blank">Facebook Research</a></h3>
-                            <span class="dates"><time datetime="2016">2016</time> - <time datetime="2017">2017</time></span>
+                            <div class="entry-heading">
+                                <h3><a href="https://www.research.facebook.com" target="_blank">Facebook Research</a></h3>
+                                <span class="dates"><time datetime="2016">2016</time> - <time datetime="2017">2017</time></span>
+                            </div>
                             <p><i>Software Engineer, Computational Photography</i></p>
                             <p class="no-print">Video Capture for VR Applications</p>
                             <ul class="indent">
