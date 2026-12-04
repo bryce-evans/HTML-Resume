@@ -13,6 +13,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open <http://127.0.0.1:8000/>. Stop the server with Ctrl+C. You can also open
 `index.html` directly, but use an HTTP preview to check deployment paths.
+Fonts and decorative images are local; viewing and printing do not require
+Google Fonts or another third-party service.
 
 ## Where to edit
 
@@ -61,6 +63,30 @@ country code `+1`. Reload and verify both the visible value and its `tel:` or
 
 Do not hide overflowing content to force one page. If content grows, adjust the
 layout deliberately or allow another page. Keep generated PDFs outside the repo.
+
+## Asset provenance and licenses
+
+| Asset | Source and redistribution status |
+| --- | --- |
+| `fonts/open-sans.woff2`, `fonts/open-sans-italic.woff2` | Derived from [Google Fonts' Open Sans sources](https://github.com/google/fonts/tree/main/ofl/opensans), copyright 2020 The Open Sans Project Authors. SIL Open Font License 1.1 permits modification, embedding, and redistribution under its conditions; retain [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt). |
+| `fonts/zona-extrabold.otf` | Existing Zona Pro ExtraBold Demo, version 2.001, copyright 2014 Kostas Bartsokas. Introduced in commit `eabd0c0`. No license text or source download URL is recorded in the repo or font metadata; web embedding/redistribution permission is not established here. Retained unchanged. |
+| `images/cube.webp` | Derived from the existing `images/cube.svg`, introduced in commit `0fef715`. Rendered at 942 × 842 pixels and encoded as WebP at quality 0.9, reducing 378,721 bytes to 22,668 bytes. Original SVG remains in Git history. No original source attribution or redistribution license was recorded. |
+| `images/watercolor-paper-light-2.jpg` | Existing texture introduced in commit `2dec770`. Metadata records GIMP editing, but no source attribution or redistribution license. Retained unchanged. |
+| Inline bullet SVG in `resume.css` | Existing custom bullet introduced with commit `2dec770`; editor metadata and invisible shapes removed while preserving the visible path. No separate license was recorded. |
+
+Paths in the table are relative to `assets/`. Confirm the unrecorded permissions
+before reusing these assets in another project; their presence in this repository
+does not establish a redistribution license.
+
+The Open Sans sources have Git blob IDs
+`9db85693b027f3b05f6d77471d215f20707127c1` (upright) and
+`6c2997999ce43d4ab5b377b712f2b10aca5e4bc1` (italic) in `google/fonts`.
+One-off preparation used FontTools 4.69.1: subset to
+`U+0000–024F,U+1E00–1EFF,U+2000–206F,U+20AC`, preserving name/license records;
+then pin width to 100, restrict upright weight to 300–700, pin italic weight to
+400, and save as WOFF2. These cover Latin text and common punctuation; add glyph
+coverage if the resume gains other scripts. This is asset preparation, not a
+required build step.
 
 ## Publishing
 
