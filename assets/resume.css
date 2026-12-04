@@ -19,7 +19,7 @@
 
 @font-face {
     font-family: zona;
-    src: url('/fonts/zona/zona-extrabold.otf') format('opentype');
+    src: url('fonts/zona-extrabold.otf') format('opentype');
     font-weight: 900;
 }
 
