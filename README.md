@@ -28,6 +28,10 @@ Open <http://127.0.0.1:8000/>. Stop the server with Ctrl+C. You can also open
 Keep resume content in HTML and styles in the single, sectioned stylesheet. Use
 Git history for retired layouts rather than keeping duplicate templates.
 
+Use a named section for each resume category and a heading for each entry. Keep
+lists outside paragraphs, use `<time datetime="…">` for dates, and preserve the
+single `<main>` landmark and document language when editing the structure.
+
 ### Update contact details
 
 Contact values use XOR obfuscation to discourage basic text scrapers. This is not

@@ -1,31 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <title>Bryce Evans | Resume</title>
-    <meta name="description" content="">
-    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Bryce Evans — ML Infra Engineer specializing in computer vision and low-latency optimization.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Bryce Evans | Resume" />
-    <meta property="og:url" content="https://bryce.me" />
-    <meta property="og:site_name" content="Bryce Evans | Resume" />
-    <meta property="og:description" content="Computer Vision, Machine Learning, & Image Processing" />
-    <link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700,900' rel='stylesheet'>
-    <link rel="stylesheet" href="./assets/resume.css" />
+    <meta property="og:title" content="Bryce Evans | Resume">
+    <meta property="og:url" content="https://bryce.me">
+    <meta property="og:site_name" content="Bryce Evans | Resume">
+    <meta property="og:description" content="Computer Vision, Machine Learning, &amp; Image Processing">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,100,300,700,900" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/resume.css">
 </head>
 
 <body>
     <div class="header-container">
         <header class="wrapper clearfix">
             <div class="aside-container">
-                <aside>
-                    <p>
-                        <a href="http://bryce.me" data-link="bryce.me">
-                            bryce.me
-                        </a>
-                    </p>
+                <aside aria-label="Contact information">
+                    <p><a href="https://bryce.me" data-link="bryce.me">bryce.me</a></p>
                     <p>
                         <a class="plain phone-obfuscated" href="javascript:void(0)">
                             <span class="hover-text">[hover for phone]</span>
@@ -41,168 +35,135 @@
                 </aside>
             </div>
             <h1 class="title">Bryce Evans</h1>
-            <p class="subtitle"> ML Infra Engineer specializing in computer vision and low-latency optimization </p>
+            <p class="subtitle">ML Infra Engineer specializing in computer vision and low-latency optimization</p>
         </header>
     </div>
-    <div class="main-container">
+    <main class="main-container">
         <div class="main wrapper clearfix">
             <div class="right-container">
-                <div id="education">
-                    <div>
-                        <h2>Education</h2>
-                    </div>
-                    <section class="list">
+                <section id="education" aria-labelledby="education-heading">
+                    <h2 id="education-heading">Education</h2>
+                    <div class="list">
                         <section>
-                            <h3>
-                                <a href="http://www.cornell.edu" target="_blank">Cornell University</a>
-                            </h3>
+                            <h3><a href="https://www.cornell.edu" target="_blank">Cornell University</a></h3>
                             <div>
                                 <p>M.Eng. Computer Science</p>
-                                <time>2016</time>
+                                <time datetime="2016">2016</time>
                             </div>
                             <div>
                                 <p>B.S. Computer Science</p>
-                                <time>2015</time>
+                                <time datetime="2015">2015</time>
                             </div>
                         </section>
-                    </section>
-                </div>
-                <div id="skills">
-                    <div>
-                        <h2>Skills</h2>
                     </div>
-                    <section class="list">
-                        <section>
+                </section>
+                <section id="skills" aria-labelledby="skills-heading">
+                    <h2 id="skills-heading">Skills</h2>
+                    <div class="list">
+                        <div>
                             <section id="languages" class="section">
                                 <h3>Languages</h3>
                                 <p>Python • C/C++</p>
                             </section>
                             <section id="tools" class="section">
-                                <h3> Tools </h3>
-                                <p>PyTorch • TensorRT • UV • Docker </p>
+                                <h3>Tools</h3>
+                                <p>PyTorch • TensorRT • UV • Docker</p>
                             </section>
-                        </section>
-                    </section>
-                </div>
-                <div id="experience">
-                    <div>
-                        <h2>Experience</h2>
+                        </div>
                     </div>
-                    <section class="list">
+                </section>
+                <section id="experience" aria-labelledby="experience-heading">
+                    <h2 id="experience-heading">Experience</h2>
+                    <div class="list">
                         <section>
                             <h3><a href="https://www.adobe.com" target="_blank">Adobe</a></h3>
-                            <time>2024 - present</time>
-                            <p><i>Sr. Machine Learning Software Engineer, 3D & Video</i></p>
-                           
-                            <p>3D Reconstruction Tech Lead
-                                <br>
-                            </p>
-                            <p>
-                                <ul class="indent">
-                                    <li>Tech lead for a team of 4 engineers, managing architecture, design, & technical direction.</li>
-                                    <li>Built out backend, UV + Docker build, CI, metrics DB, and prototype cloud deployment and web app.</li>
-                                    <li>Managed two <a href="https://new.express.adobe.com/webpage/bTQSgi9he46st">Adobe Stock Missions</a>, gathering 10s of thousands of high-res assets for model training.</li>
-                                    <li>Ran user studies for 19 enterprise partners. Continued partnerships/contracts in progress.</li>
-                                </ul>
-                            </p>
-                            <p>Video Upscale
-                                <br>
-                            </p>
-                            <p>
-                                <ul class="indent">
-                                    <li>Developed a new on-device video upscale model. Built out metrics for experimentation, ran experiments with data balancing.</li>
-                                    <li>Best model against competitors: PIQE 5.1 improvement over DaVinci Resolve, 4.3 over Topaz. User preferred in 73% of cases.</li>
-                                    <li>Optimized model for CoreML, TensorRT. Reimplemented problematic layers and quantized for 40%+ improvement in inference time.</li>
-                                </ul>
-                            </p>
+                            <span class="dates"><time datetime="2024">2024</time> - present</span>
+                            <p><i>Sr. Machine Learning Software Engineer, 3D &amp; Video</i></p>
+                            <p>3D Reconstruction Tech Lead</p>
+                            <ul class="indent">
+                                <li>Tech lead for a team of 4 engineers, managing architecture, design, &amp; technical direction.</li>
+                                <li>Built out backend, UV + Docker build, CI, metrics DB, and prototype cloud deployment and web app.</li>
+                                <li>Managed two <a href="https://new.express.adobe.com/webpage/bTQSgi9he46st">Adobe Stock Missions</a>, gathering 10s of thousands of high-res assets for model training.</li>
+                                <li>Ran user studies for 19 enterprise partners. Continued partnerships/contracts in progress.</li>
+                            </ul>
+                            <p>Video Upscale</p>
+                            <ul class="indent">
+                                <li>Developed a new on-device video upscale model. Built out metrics for experimentation, ran experiments with data balancing.</li>
+                                <li>Best model against competitors: PIQE 5.1 improvement over DaVinci Resolve, 4.3 over Topaz. User preferred in 73% of cases.</li>
+                                <li>Optimized model for CoreML, TensorRT. Reimplemented problematic layers and quantized for 40%+ improvement in inference time.</li>
+                            </ul>
                         </section>
                         <section>
                             <h3><a href="https://www.verily.com" target="_blank">Verily</a></h3>
-                            <time>2021 - 2023</time>
+                            <span class="dates"><time datetime="2021">2021</time> - <time datetime="2023">2023</time></span>
                             <p><i>Sr. Machine Learning Software Engineer, Surgical Devices</i></p>
-                            <p>
-                                <ul class="indent">
-                                    <li>Used TensorRT, CUDA to reduce runtimes 22%-40% in several models for cholecystectomy (gallbladder removal) and colonoscopy.</li>
-                                    <li>Owned product development, feature prioritization, and metrics for deployment of new model to 100s of patients in clinical trials. </li>
-                                    <li>Developed benchmarks and model understanding tools to de-risk deployment and catch issues before launch.
-                                        <br>e.g. model extremely dependent on certain (less significant) features; many false positive detections when scope out of body.
-                                    </li>
-                                </ul>
-                            </p>
+                            <ul class="indent">
+                                <li>Used TensorRT, CUDA to reduce runtimes 22%-40% in several models for cholecystectomy (gallbladder removal) and colonoscopy.</li>
+                                <li>Owned product development, feature prioritization, and metrics for deployment of new model to 100s of patients in clinical trials.</li>
+                                <li>Developed benchmarks and model understanding tools to de-risk deployment and catch issues before launch.
+                                    <br>e.g. model extremely dependent on certain (less significant) features; many false positive detections when scope out of body.
+                                </li>
+                            </ul>
                         </section>
-                        <section class="">
+                        <section>
                             <h3><a href="https://www.getcruise.com" target="_blank">Cruise</a></h3>
-                            <time>2019 - 2021</time>
+                            <span class="dates"><time datetime="2019">2019</time> - <time datetime="2021">2021</time></span>
                             <p><i>Machine Learning Engineer, Vision</i></p>
-                            <p>
-                                <ul class="indent">
-                                    <li>Trained SoTA 3D object detection model. Increased mAP 24% over production 2D detection model baseline.</li>
-                                    <li>Additional heads consolidated multiple production models for easier maintenance and lower overall latency.
-                                    </li>
-                                    <li>Identified downstream bottlenecks; retrained models. Class-label error reduced 45%, Distant object recall up 30%.
-                                    </li>
-                                </ul>
-                            </p>
+                            <ul class="indent">
+                                <li>Trained SoTA 3D object detection model. Increased mAP 24% over production 2D detection model baseline.</li>
+                                <li>Additional heads consolidated multiple production models for easier maintenance and lower overall latency.</li>
+                                <li>Identified downstream bottlenecks; retrained models. Class-label error reduced 45%, Distant object recall up 30%.</li>
+                            </ul>
                         </section>
                         <section>
                             <h3><a href="https://www.zoox.com" target="_blank">Zoox</a></h3>
-                            <time>2017 - 2019</time>
-                            <p><i>Research Engineer, Vision</i></p> 
-                                <ul class="indent">
-                                    <li>Trained, validated, deployed a multi-class embedding model. Increased mAP by over 20%, enabled night driving in busy scenes.
-                                    <li>Re-built on-vehicle image pipeline with AVX, TBB, and HEVC for 2x throughput.</li>
-                                </ul>
-                            </p>
+                            <span class="dates"><time datetime="2017">2017</time> - <time datetime="2019">2019</time></span>
+                            <p><i>Research Engineer, Vision</i></p>
+                            <ul class="indent">
+                                <li>Trained, validated, deployed a multi-class embedding model. Increased mAP by over 20%, enabled night driving in busy scenes.</li>
+                                <li>Re-built on-vehicle image pipeline with AVX, TBB, and HEVC for 2x throughput.</li>
+                            </ul>
                         </section>
                         <section>
-                            <h3><a href="https://www.research.facebook.com" target="_blank">Facebook Research</a>
-                            </h3>
-                            <time>2016 - 2017</time>
+                            <h3><a href="https://www.research.facebook.com" target="_blank">Facebook Research</a></h3>
+                            <span class="dates"><time datetime="2016">2016</time> - <time datetime="2017">2017</time></span>
                             <p><i>Software Engineer, Computational Photography</i></p>
-                            <p>
-                                <span class="no-print">Video Capture for VR Applications<br></span>
-                                <ul class="indent">
-                                    <li>Primary implementer of exploratory work for Stereo-360 Capture, resulting in a Siggraph paper and patent.</li>
-                                </ul>
-                            </p>
+                            <p class="no-print">Video Capture for VR Applications</p>
+                            <ul class="indent">
+                                <li>Primary implementer of exploratory work for Stereo-360 Capture, resulting in a Siggraph paper and patent.</li>
+                            </ul>
                         </section>
-                    </section>
-                </div>
-
-                <div id="publications">
-                    <div>
-                        <h2>Publications</h2>
                     </div>
-                    <section class="list">
+                </section>
+                <section id="publications" aria-labelledby="publications-heading">
+                    <h2 id="publications-heading">Publications</h2>
+                    <div class="list">
                         <section>
-
-                            <h4>Journals & Conferences</h4>
+                            <h3 class="publication-heading">Journals &amp; Conferences</h3>
                             <ul class="indent">
                                 <li class="hanging-indent">
-                                    Leifman, George, Tomer Golany, <strong>Bryce Evans</strong>, and Ehud Rivlin. "Critical View of Safety Estimation based on Noisy Annotations." In: Medical Image Computing and Computer Assisted Intervention (MICCAI).
-                                    (2022).
-                                    </span>
+                                    Leifman, George, Tomer Golany, <strong>Bryce Evans</strong>, and Ehud Rivlin. "Critical View of Safety Estimation based on Noisy Annotations." In: Medical Image Computing and Computer Assisted Intervention (MICCAI). (2022).
                                 </li>
                                 <li class="hanging-indent">
-                                    Matzen, Kevin, Michael F. Cohen, <strong>Bryce Evans</strong>, Johannes Kopf, and Richard Szeliski. "Low-cost 360 stereo photography and video capture." ACM Transactions on Graphics (TOG) 36, no. 4 (2017): 1-12.</span>
+                                    Matzen, Kevin, Michael F. Cohen, <strong>Bryce Evans</strong>, Johannes Kopf, and Richard Szeliski. "Low-cost 360 stereo photography and video capture." ACM Transactions on Graphics (TOG) 36, no. 4 (2017): 1-12.
                                 </li>
                             </ul>
-                            <h4>Patents</h4>
+                        </section>
+                        <section>
+                            <h3 class="publication-heading">Patents</h3>
                             <ul class="indent">
                                 <li>"Improved Camera Based 3D Object Detection Using High Resolution Maps" (US20220414387)</li>
                                 <li>"Image Embedding for Object Tracking" (US11430225)</li>
                                 <li>"Stereoscopic Image Capture" (US20180007344)</li>
-                                <li>"Discovering visited travel destinations from a set of digital images." (US9418482)
-                                </li>
+                                <li>"Discovering visited travel destinations from a set of digital images." (US9418482)</li>
                             </ul>
-                            </p>
                         </section>
-                    </section>
-                </div>
+                    </div>
+                </section>
             </div>
-            <div class="updated-date">Updated Dec. 2025</div>
+            <footer class="updated-date">Updated <time datetime="2025-12">Dec. 2025</time></footer>
         </div>
-    </div>
+    </main>
     <script src="./assets/contact.js"></script>
     <script src="./assets/print.js"></script>
 </body>

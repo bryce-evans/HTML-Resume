@@ -109,10 +109,11 @@ h3 a {
     color: hsl(0deg 0% 20%);
 }
 
-h4 {
+.list section .publication-heading {
     font-family: var(--font-heading);
     font-size: 11pt;
     margin: 1ex 0 0.5ex 0;
+    float: none;
 }
 
 b,
@@ -198,7 +199,7 @@ a[href^="#"]:after {
     margin: -1.5em 0 0em 0;
 }
 
-.right-container>div {
+.right-container>section {
     clear: both;
     border-left: 2px var(--color-border) solid;
 }
@@ -325,6 +326,10 @@ aside>p>a {
     width: 100%;
 }
 
+#education .list section>div {
+    clear: both;
+}
+
 #education .list p {
     display: inline-block;
 }
@@ -388,7 +393,8 @@ ul li::before {
     font-weight: 400;
 }
 
-.list time {
+.list div>time,
+.dates {
     float: right;
     margin-top: 1ex;
 }
