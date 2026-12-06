@@ -135,20 +135,27 @@ public URL changes.
 
 ### Optional Home link
 
-The `.home-link` anchor in `index.html` displays `<- Home` above the header when
-given an `href`. It is hidden without an `href` or with `href=""`, reserves no
-space while hidden, and never appears in print.
+The `.home-link` anchor in `index.html` displays muted gray `Home` text above a 2px
+blue harpoon underline with a slanted, filled upper arrowhead. Its solid colors
+are the 55%-over-white equivalents of the gradient blue and hover turquoise
+(`#73c2dc` and `#73d8df`), avoiding overlapping transparency. It is positioned at the page's
+top-left so it does not shift resume content, and never appears in print.
+Without an `href` or with `href=""`, it is hidden.
+The label is lowered 3px and centered over the shaft excluding the arrowhead.
+On hover, the harpoon fades to turquoise (`#73d8df`); its tip moves 4px left
+while the shaft grows 4px, keeping the right endpoint fixed. The transitions take
+100ms and reverse on mouse-out; the label stays fixed and turns light blue on hover.
 
 The parent site's publishing step can set the attribute in the published HTML,
 without modifying the submodule's source:
 
 ```html
-<a class="home-link wrapper no-print" aria-label="Home" href="/">&lt;- Home</a>
+<a class="home-link no-print" href="/"><span>Home</span></a>
 ```
 
-Use `/` for the hosting site's root or supply an absolute URL for another origin.
-The destination belongs to the parent site; the resume has no default destination
-and does not use browser history or the referrer. No JavaScript is required.
+The current `./` destination is for local testing. Use `/` for the hosting site's
+root or supply an absolute URL for another origin when publishing.
+The link does not use browser history or the referrer. No JavaScript is required.
 
 ## Before publishing
 
