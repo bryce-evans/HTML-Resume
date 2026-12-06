@@ -278,6 +278,36 @@ aside a,
     grid-column: 1 / -1;
 }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+    .resume-sections>section {
+        animation: section-entrance 540ms cubic-bezier(.34, 1.56, .64, 1) backwards;
+        animation-delay: 0ms;
+    }
+
+    .resume-sections>section:nth-child(2) {
+        animation-delay: 75ms;
+    }
+
+    .resume-sections>section:nth-child(3) {
+        animation-delay: 150ms;
+    }
+
+    .resume-sections>section:nth-child(4) {
+        animation-delay: 225ms;
+    }
+
+    @keyframes section-entrance {
+        0% {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
 h2 {
     color: white;
     background: linear-gradient(-183deg, var(--color-primary-dark), var(--color-primary));
