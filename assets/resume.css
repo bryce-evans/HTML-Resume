@@ -120,10 +120,66 @@ a:focus-visible,
 }
 
 .home-link {
+    position: absolute;
+    top: 4px;
+    left: 16px;
     display: block;
-    width: fit-content;
-    margin-top: 16px;
+    width: 52px;
+    padding-bottom: 5px;
+    font-size: 12px;
+    line-height: 16px;
     font-weight: 600;
+    text-align: center;
+}
+
+.home-link span {
+    display: block;
+    margin-left: 12px;
+    transform: translateY(3px);
+}
+
+.home-link {
+    color: var(--color-text-muted);
+}
+
+.home-link:hover {
+    color: var(--color-primary);
+}
+
+.home-link::before,
+.home-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    background: #73c2dc;
+    transition: background-color 100ms ease, transform 100ms ease;
+}
+
+.home-link:hover::before,
+.home-link:hover::after {
+    background-color: #73d8df;
+}
+
+.home-link:hover::before {
+    transform: translateX(-4px);
+}
+
+.home-link:hover::after {
+    left: 0;
+}
+
+.home-link::before {
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    clip-path: polygon(100% 0, 0 100%, 65% 100%);
+}
+
+.home-link::after {
+    left: 4px;
+    right: 0;
+    height: 2px;
+    transition: background-color 100ms ease, left 100ms ease;
 }
 
 .home-link:not([href]),
