@@ -23,6 +23,7 @@ Google Fonts or another third-party service.
 | `index.html` | Resume content, links, metadata, and the manually maintained “Updated” date |
 | `assets/resume.css` | Typography, layout, mobile adjustments, and print styles |
 | `assets/contact.js` | Obfuscated phone/email values and contact reveal behavior |
+| `assets/education.js` | Optional GPA display through the `?gpa=1` URL flag |
 | `assets/print.js` | Suggested PDF filename through the document title during printing |
 | `assets/fonts/` | Local fonts |
 | `assets/images/` | Decorative images |
@@ -42,6 +43,14 @@ Custom list bullets scale with the text and are centered on the first line using
 line-height units, including wrapped entries and print styles.
 Keep accomplishment bullets concise; check line wrapping in both desktop and
 Letter-size print layouts after wording changes.
+
+### Optional GPAs
+
+GPAs are hidden by default. Append `?gpa=1` to the resume URL (or `&gpa=1`
+if it already has query parameters) to show M.Eng. GPA 4.0 and B.S. GPA 3.6.
+The flag applies to both screen and print; absent or other values keep GPAs
+hidden. Revealing them requires JavaScript. The values remain in the HTML source,
+so this is a display option, not a privacy control.
 
 ### Update contact details
 
