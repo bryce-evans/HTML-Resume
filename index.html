@@ -4,17 +4,18 @@
 <head>
     <meta charset="utf-8">
     <title>Bryce Evans | Resume</title>
-    <meta name="description" content="Bryce Evans — ML Infra Engineer specializing in computer vision and low-latency optimization.">
+    <meta name="description" content="Bryce Evans — ML Engineer | 10+ years shipping production computer vision models">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="Bryce Evans | Resume">
     <meta property="og:url" content="https://bryce.me">
     <meta property="og:site_name" content="Bryce Evans | Resume">
     <meta property="og:description" content="Computer Vision, Machine Learning, &amp; Image Processing">
-    <link rel="stylesheet" href="./assets/resume.css">
+    <link rel="stylesheet" href="./assets/resume.css?v=5">
 </head>
 
 <body>
     <div class="header-container">
+        <a class="home-link wrapper no-print" aria-label="Home">&lt;- Home</a>
         <header class="resume-header wrapper">
             <div class="aside-container">
                 <aside aria-label="Contact information">
@@ -28,7 +29,7 @@
                 </aside>
             </div>
             <h1 class="title">Bryce Evans</h1>
-            <p class="subtitle">ML Infra Engineer specializing in computer vision and low-latency optimization</p>
+            <p class="subtitle">ML Engineer | 10+ years shipping production computer vision models</p>
         </header>
     </div>
     <main class="main-container">
@@ -60,7 +61,7 @@
                             </section>
                             <section>
                                 <h3>Tools</h3>
-                                <p>PyTorch • TensorRT • UV • Docker</p>
+                                <p>PyTorch • TensorRT • K8s • Docker<br>Bazel Build • CUDA</p>
                             </section>
                         </div>
                     </div>
@@ -76,16 +77,15 @@
                             <p><i>Sr. Machine Learning Software Engineer, 3D &amp; Video</i></p>
                             <p>3D Reconstruction Tech Lead</p>
                             <ul class="indent">
-                                <li>Tech lead for a team of 4 engineers, managing architecture, design, &amp; technical direction.</li>
-                                <li>Built out backend, UV + Docker build, CI, metrics DB, and prototype cloud deployment and web app.</li>
-                                <li>Managed two <a href="https://new.express.adobe.com/webpage/bTQSgi9he46st">Adobe Stock Missions</a>, gathering 10s of thousands of high-res assets for model training.</li>
-                                <li>Ran user studies for 19 enterprise partners. Continued partnerships/contracts in progress.</li>
+                                <li>Tech lead for a four-engineer team designing a modular 3D reconstruction pipeline with defined node APIs and worker types, enabling rapid research iteration, mid-pipeline resumption, and reproducible testing.</li>
+                                <li>Automated data processing, training, and evaluation workflows, including per-PR and nightly metrics; built a production pipeline handling bursts of tens of thousands of assets.</li>
+                                <li>Led engineering delivery for a seven-figure co-development partnership, owning technical priorities, timelines, scaling, and performance.</li>
                             </ul>
                             <p>Video Upscale</p>
                             <ul class="indent">
-                                <li>Developed a new on-device video upscale model. Built out metrics for experimentation, ran experiments with data balancing.</li>
-                                <li>Best model against competitors: PIQE 5.1 improvement over DaVinci Resolve, 4.3 over Topaz. User preferred in 73% of cases.</li>
-                                <li>Optimized model for CoreML, TensorRT. Reimplemented problematic layers and quantized for 40%+ improvement in inference time.</li>
+                                <li>Developed an on-device video upscaling model, built evaluation metrics, and ran data-balancing experiments.</li>
+                                <li>Reduced PIQE by 4.3 points versus Topaz and 5.1 points versus DaVinci Resolve.</li>
+                                <li>Optimized the model for Core ML and TensorRT, reducing inference latency by 40% through layer reimplementation and quantization.</li>
                             </ul>
                         </section>
                         <section>
@@ -95,11 +95,9 @@
                             </div>
                             <p><i>Sr. Machine Learning Software Engineer, Surgical Devices</i></p>
                             <ul class="indent">
-                                <li>Used TensorRT, CUDA to reduce runtimes 22%-40% in several models for cholecystectomy (gallbladder removal) and colonoscopy.</li>
-                                <li>Owned product development, feature prioritization, and metrics for deployment of new model to 100s of patients in clinical trials.</li>
-                                <li>Developed benchmarks and model understanding tools to de-risk deployment and catch issues before launch.
-                                    <br>e.g. model extremely dependent on certain (less significant) features; many false positive detections when scope out of body.
-                                </li>
+                                <li>Cut cholecystectomy and colonoscopy model inference time 22–40% using TensorRT and CUDA.</li>
+                                <li>Owned model development, feature prioritization, and evaluation metrics for deployment in clinical trials involving 1,600 patients.</li>
+                                <li>Built benchmarks and model-analysis tools that identified spurious feature dependencies and false-positive detections when the scope was outside the body, catching failure modes before deployment.</li>
                             </ul>
                         </section>
                         <section>
@@ -109,9 +107,10 @@
                             </div>
                             <p><i>Machine Learning Engineer, Vision</i></p>
                             <ul class="indent">
-                                <li>Trained SoTA 3D object detection model. Increased mAP 24% over production 2D detection model baseline.</li>
-                                <li>Additional heads consolidated multiple production models for easier maintenance and lower overall latency.</li>
-                                <li>Identified downstream bottlenecks; retrained models. Class-label error reduced 45%, Distant object recall up 30%.</li>
+                                <li>Trained a 3D object detection model that improved image-space mAP by 24% relative to the production 2D detector.</li>
+                                <li>Added prediction heads to consolidate multiple production models, reducing overall latency and simplifying maintenance.</li>
+                                <li>Developed a system to forward statistics and confidences downstream, reducing class-label error 45% and increasing distant-object recall 30%.</li>
+                                <li>Retrained prediction models on updated perception outputs to resolve four distinct safety scenarios.</li>
                             </ul>
                         </section>
                         <section>
@@ -121,8 +120,9 @@
                             </div>
                             <p><i>Research Engineer, Vision</i></p>
                             <ul class="indent">
-                                <li>Trained, validated, deployed a multi-class embedding model. Increased mAP by over 20%, enabled night driving in busy scenes.</li>
-                                <li>Re-built on-vehicle image pipeline with AVX, TBB, and HEVC for 2x throughput.</li>
+                                <li>Trained and deployed a multi-class embedding model, raising mAP over 20% and enabling night driving in busy scenes.</li>
+                                <li>Built two web-based video annotation tools and managed 180 annotators labeling millions of images across multiple tasks.</li>
+                                <li>Rebuilt the on-vehicle image pipeline using AVX, TBB, and HEVC, doubling throughput.</li>
                             </ul>
                         </section>
                         <section>
@@ -133,7 +133,7 @@
                             <p><i>Software Engineer, Computational Photography</i></p>
                             <p class="no-print">Video Capture for VR Applications</p>
                             <ul class="indent">
-                                <li>Primary implementer of exploratory work for Stereo-360 Capture, resulting in a Siggraph paper and patent.</li>
+                                <li>Implemented a 360° stereo capture research prototype, resulting in a SIGGRAPH paper and patent.</li>
                             </ul>
                         </section>
                     </div>
@@ -145,10 +145,10 @@
                             <h3 class="publication-heading">Journals &amp; Conferences</h3>
                             <ul class="indent">
                                 <li class="hanging-indent">
-                                    Leifman, George, Tomer Golany, <strong>Bryce Evans</strong>, and Ehud Rivlin. "Critical View of Safety Estimation based on Noisy Annotations." In: Medical Image Computing and Computer Assisted Intervention (MICCAI). (2022).
+                                    "Critical View of Safety Estimation based on Noisy Annotations." MICCAI, 2022.
                                 </li>
                                 <li class="hanging-indent">
-                                    Matzen, Kevin, Michael F. Cohen, <strong>Bryce Evans</strong>, Johannes Kopf, and Richard Szeliski. "Low-cost 360 stereo photography and video capture." ACM Transactions on Graphics (TOG) 36, no. 4 (2017): 1-12.
+                                    "Low-cost 360 stereo photography and video capture." ACM TOG, 2017.
                                 </li>
                             </ul>
                         </section>
@@ -164,7 +164,7 @@
                     </div>
                 </section>
             </div>
-            <footer class="updated-date">Updated <time datetime="2025-12">Dec. 2025</time></footer>
+            <footer class="updated-date">Updated <time datetime="2026-12">Dec. 2026</time></footer>
         </div>
     </main>
     <script src="./assets/contact.js"></script>
