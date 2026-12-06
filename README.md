@@ -37,7 +37,7 @@ single `<main>` landmark and document language when editing the structure.
 The section grid stacks on narrow screens; entry headings and dates can wrap
 without overlapping. `.no-print` content remains visible on screen and is omitted
 only from the PDF.
-The “Updated” date sits below the content, aligned to the right on screen and in print.
+The “Updated” date sits below the content, aligned to the right on screen and hidden in print.
 
 Custom list bullets scale with the text and are centered on the first line using
 line-height units, including wrapped entries and print styles.
@@ -95,16 +95,17 @@ also reveal on hover. Printing reveals both contacts; they stay revealed afterwa
    the colored section headings. The stylesheet specifies 0.35-inch page margins;
    use those margins rather than the browser's larger custom margins.
 4. Check the preview before saving. The target is one complete page, including
-   publications, all four patents, contact details, and the “Updated” date.
+   publications, all four patents, and contact details. The “Updated” date is omitted.
 5. Save as `bryce-evans-cv.pdf`. The print script suggests this filename via the
    document title; the browser controls whether it honors that suggestion.
 
 Do not hide overflowing content to force one page. If content grows, adjust the
 layout deliberately or allow another page. Keep generated PDFs outside the repo.
 
-Print-only header and section gaps are tighter than the screen layout to keep
-the restored Cruise and Zoox accomplishments and the “Updated” date on one page
-without reducing text size.
+Print spacing uses a 20px gap below the header and 14px gaps between the
+Education/Skills, Experience, and Publications blocks. The “Updated” date is
+screen-only. At 100% scale with the specified Letter margins, the resume fits
+on one page with or without GPAs shown. Screen spacing and text sizes are unchanged.
 
 ## Asset provenance and licenses
 

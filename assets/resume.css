@@ -412,7 +412,7 @@ ul li::before {
         margin: 0;
     }
     .resume-header {
-        margin-bottom: 8px;
+        margin-bottom: 20px;
     }
     .title {
         font-size: 28pt;
@@ -425,7 +425,7 @@ ul li::before {
         line-height: 1.2;
     }
     .resume-sections {
-        gap: 6px 4%;
+        gap: 14px 4%;
     }
     .main-container {
         padding-bottom: 0;
@@ -452,9 +452,5 @@ ul li::before {
     }
     .publication-heading {
         font-size: 11pt;
-    }
-    .updated-date {
-        margin-top: 10px;
-        font-size: 9px;
     }
 }
