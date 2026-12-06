@@ -1,37 +1,162 @@
-## HTML Resume
+# Bryce Evans — HTML Resume
 
-A repo for building resumes using HTML.
+A static, build-free resume. Edit the HTML, CSS, and JavaScript directly; no package
+manager, generated content, or framework is required.
 
-Main features:
-* Responsive: page scales to all screen sizes.
-* Absolute control: unique styles for desktop, mobile, and printing.
-* Encrypted Contact info: Have contact info part of your resume without web scrapers spamming you later.
+## Preview locally
 
-### Why HTML?
+From the repository root, with Python 3 installed:
 
-HTML is a powerful tool for resumes with an advanced set of features not seen in any other option.
-* Web-first: Viewable - and editable - in any browser without complications of PDF. You can have navigation back buttons too!
-* Responsive: Styles are dynamic, so content always fits the screen.
-* Source Controlled: Allows quick diffs and tracking over time. 
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-* Customizable <i>and</i> readable: Quick and easy formatting, with cascading styles. 
-* Unparalleled LTS: Web has impossible to beat community backing with longer term support than any community (or even corporate) project can guarantee
-* Correct Instancing: HTML references source images correctly, whereas Word, InDesign, and others create unique copies. This matters when updating custom bullet SVGs - no updating 20 separate copies.
-* LaTeX is painful: Despite its popularity in academia, LaTeX is arguably a terrible choice here.
-  - Package support makes things difficult to port.
-  - Disputes between which package to use for images, e.g. `\usepackage{svg}`, `epsfig`, `epstopdf`, `graphicx` further complicate setup.
-  - Every resume I've seen fights with the LaTeX defaults, inching text pixel by pixel with `\vspace{0.1em}` everywhere.
-  - Challenging rotated text. LaTeX doesn't have a concept of heirarchical absolute vs relative positioning, so rotated vertical text either locks to one page position (therefore needing updates when text shifts), or locks to the text near it but needs lots of updating styles for other text blocks to move around it.
+Open <http://127.0.0.1:8000/>. Stop the server with Ctrl+C. You can also open
+`index.html` directly, but use an HTTP preview to check deployment paths.
+Fonts and decorative images are local; viewing and printing do not require
+Google Fonts or another third-party service.
 
-#### Tool Comparison
-As a quick summary, HTML offers all of the options needed for modern resumes, whereas other tools lack:
-| Tool             | Cost      | Source Control|  Web Support  | Mobile Scaling  | Run Offline w/o Installation | Styling              |
-| --------         | -------   | :-------:     |  -------      | :-------:       | :-------:                    |:-------              |
-| MS Word          | ❌$70/yr  | ❌           | ❌pdf only    | ❌             | ❌                           |low-control WYSIWYG  | 
-| Adobe InDesign   | ❌$23/mo  | ❌           | ❌pdf only    | ❌             | ❌                           |high-control WYSIWYG | 
-| LaTeX            | ✅free    | ✅           | ❌pdf only    | ❌             | ❌                           |low-control code     | 
-| HTML             | ✅free    | ✅           | ✅native      | ✅             | ✅                           |high-control code    | 
+## Where to edit
 
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Resume content, links, metadata, and the manually maintained “Updated” date |
+| `assets/resume.css` | Typography, layout, mobile adjustments, and print styles |
+| `assets/contact.js` | Obfuscated phone/email values and contact reveal behavior |
+| `assets/print.js` | Suggested PDF filename through the document title during printing |
+| `assets/fonts/` | Local fonts |
+| `assets/images/` | Decorative images |
 
-## Styles
-Over time, styles have changed from serif to sans fonts, two-col to single column, and darker more formal design to brighter colors. See `old_templates` for a variety of options.
+Keep resume content in HTML and styles in the single, sectioned stylesheet. Use
+Git history for retired layouts rather than keeping duplicate templates.
+
+Use a named section for each resume category and a heading for each entry. Keep
+lists outside paragraphs, use `<time datetime="…">` for dates, and preserve the
+single `<main>` landmark and document language when editing the structure.
+The section grid stacks on narrow screens; entry headings and dates can wrap
+without overlapping. `.no-print` content remains visible on screen and is omitted
+only from the PDF.
+The “Updated” date sits below the content, aligned to the right on screen and in print.
+
+Custom list bullets scale with the text and are centered on the first line using
+line-height units, including wrapped entries and print styles.
+Keep accomplishment bullets concise; check line wrapping in both desktop and
+Letter-size print layouts after wording changes.
+
+### Update contact details
+
+Contact links and reveal buttons explicitly use bold text. The stylesheet URL in
+`index.html` includes a version query; bump it when deployed style changes need to
+bypass cached CSS.
+
+Contact values use XOR obfuscation to discourage basic text scrapers. This is not
+secrecy or encryption that protects against a determined scraper: the values,
+key, and decoder are public. Printing reveals both values.
+
+Paste this authoring-only helper into the browser console; it is not shipped in
+the page runtime:
+
+```js
+function encodeContact(text, key = 'k3y') {
+    const codes = [];
+    for (let i = 0; i < text.length; i++) {
+        codes.push(text.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+    }
+    return codes;
+}
+
+encodeContact('123.456.7890');
+```
+
+Copy the returned array into `encodedPhone` or `encodedEmail` in
+`assets/contact.js`. Use a US phone number in `123.456.7890` format; the link adds
+country code `+1`. Reload and verify the visible value and its `tel:` or `mailto:`
+destination. Do not save real contact values in this example.
+
+Contact reveal requires JavaScript. Tab to “Show phone” or “Show email” and press
+Enter or Space; focus transfers to the revealed link. A first tap reveals the
+link without opening an app, and a second tap activates it. Hover-capable devices
+also reveal on hover. Printing reveals both contacts; they stay revealed afterward.
+
+## Export a PDF
+
+1. Open the local preview and wait for fonts to load.
+2. Print to PDF using Letter paper, portrait orientation, and 100% scale.
+3. Disable the browser's headers and footers; enable background graphics to keep
+   the colored section headings. The stylesheet specifies 0.35-inch page margins;
+   use those margins rather than the browser's larger custom margins.
+4. Check the preview before saving. The target is one complete page, including
+   publications, all four patents, contact details, and the “Updated” date.
+5. Save as `bryce-evans-cv.pdf`. The print script suggests this filename via the
+   document title; the browser controls whether it honors that suggestion.
+
+Do not hide overflowing content to force one page. If content grows, adjust the
+layout deliberately or allow another page. Keep generated PDFs outside the repo.
+
+Print-only header and section gaps are tighter than the screen layout to keep
+the restored Cruise and Zoox accomplishments and the “Updated” date on one page
+without reducing text size.
+
+## Asset provenance and licenses
+
+| Asset | Source and redistribution status |
+| --- | --- |
+| `fonts/open-sans.woff2`, `fonts/open-sans-italic.woff2` | Derived from [Google Fonts' Open Sans sources](https://github.com/google/fonts/tree/main/ofl/opensans), copyright 2020 The Open Sans Project Authors. SIL Open Font License 1.1 permits modification, embedding, and redistribution under its conditions; retain [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt). |
+| `fonts/zona-extrabold.otf` | Existing Zona Pro ExtraBold Demo, version 2.001, copyright 2014 Kostas Bartsokas. Introduced in commit `eabd0c0`. No license text or source download URL is recorded in the repo or font metadata; web embedding/redistribution permission is not established here. Retained unchanged. |
+| `images/cube.webp` | Derived from the existing `images/cube.svg`, introduced in commit `0fef715`. Rendered at 942 × 842 pixels and encoded as WebP at quality 0.9, reducing 378,721 bytes to 22,668 bytes. Original SVG remains in Git history. No original source attribution or redistribution license was recorded. |
+| `images/watercolor-paper-light-2.jpg` | Existing texture introduced in commit `2dec770`. Metadata records GIMP editing, but no source attribution or redistribution license. Retained unchanged. |
+| Inline bullet SVG in `resume.css` | Existing custom bullet introduced with commit `2dec770`; editor metadata and invisible shapes removed while preserving the visible path. No separate license was recorded. |
+
+Paths in the table are relative to `assets/`. Confirm the unrecorded permissions
+before reusing these assets in another project; their presence in this repository
+does not establish a redistribution license.
+
+The Open Sans sources have Git blob IDs
+`9db85693b027f3b05f6d77471d215f20707127c1` (upright) and
+`6c2997999ce43d4ab5b377b712f2b10aca5e4bc1` (italic) in `google/fonts`.
+One-off preparation used FontTools 4.69.1: subset to
+`U+0000–024F,U+1E00–1EFF,U+2000–206F,U+20AC`, preserving name/license records;
+then pin width to 100, restrict upright weight to 300–700, pin italic weight to
+400, and save as WOFF2. These cover Latin text and common punctuation; add glyph
+coverage if the resume gains other scripts. This is asset preparation, not a
+required build step.
+
+## Publishing
+
+The repository remote is <https://github.com/bryce-evans/HTML-Resume>. The page
+metadata points to <https://bryce.me>, but this repository does not include a
+hosting configuration or automated deployment workflow. Do not assume a push
+updates the live site.
+
+Publish `index.html` and the complete `assets/` directory together to the chosen
+static host. Preserve their relative paths; the same files work at a domain root
+or under a subpath. No build command is needed. Update the page metadata if the
+public URL changes.
+
+### Optional Home link
+
+The `.home-link` anchor in `index.html` displays `<- Home` above the header when
+given an `href`. It is hidden without an `href` or with `href=""`, reserves no
+space while hidden, and never appears in print.
+
+The parent site's publishing step can set the attribute in the published HTML,
+without modifying the submodule's source:
+
+```html
+<a class="home-link wrapper no-print" aria-label="Home" href="/">&lt;- Home</a>
+```
+
+Use `/` for the hosting site's root or supply an absolute URL for another origin.
+The destination belongs to the parent site; the resume has no default destination
+and does not use browser history or the referrer. No JavaScript is required.
+
+## Before publishing
+
+- Check the desktop layout and narrow screens (320 px and 375 px): no clipped
+  text, overlapping headings/dates, or horizontal scrolling.
+- Check keyboard Enter/Space, mouse hover, and first-tap reveal without navigation.
+- Verify the phone/email destinations without accidentally calling or sending.
+- Export a PDF and check page count, all content, and selectable text.
+- Confirm the tab title is restored after printing or cancelling print.
+- Check fonts and images when served under a subpath, not just at the domain root.
+- Review content, links, metadata, and the manually maintained update date.
