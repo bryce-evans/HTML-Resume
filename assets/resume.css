@@ -405,16 +405,20 @@ ul li::before {
 }
 
 /* ================================
-   MOBILE
+   RESPONSIVE LAYOUT
    ================================ */
+
+/* 960px column + 2 × (16px Home inset + 52px link + 12px buffer). */
+@media screen and (max-width: 1120px) {
+    .resume-header {
+        margin-top: 52px;
+    }
+}
 
 @media screen and (max-width: 600px) {
     .resume-header,
     .resume-sections {
         grid-template-columns: minmax(0, 1fr);
-    }
-    .resume-header {
-        margin-top: 52px;
     }
     .aside-container {
         grid-column: 1;

@@ -38,8 +38,11 @@ single `<main>` landmark and document language when editing the structure.
 The section grid stacks on narrow screens; entry headings and dates can wrap
 without overlapping. `.no-print` content remains visible on screen and is omitted
 only from the PDF.
-At screen widths up to 600px, the header has a 52px top margin to leave room below
-the Home link, which stays at the top. Desktop and print header spacing are unchanged.
+At screen widths up to 1120px, the header has a 52px top margin to leave room below
+the Home link, which stays at the top. This conservative breakpoint allows the
+960px column plus twice the Home link's 16px inset, 52px width, and 12px buffer.
+The single-column layout still starts at 600px. Wider-screen and print header
+spacing are unchanged.
 The “Updated” date sits below the content, aligned to the right on screen and hidden in print.
 
 Custom list bullets scale with the text and are centered on the first line using
