@@ -1,5 +1,12 @@
 // XOR obfuscation discourages basic text scrapers; the key and data are public.
 (() => {
+    if (new URLSearchParams(window.location.search).get('contact') === 'false') {
+        document.getElementById('phone-contact').closest('p').hidden = true;
+        document.getElementById('email-contact').closest('p').hidden = true;
+        document.getElementById('linkedin-contact').hidden = false;
+        return;
+    }
+
     const encodedPhone = [89, 3, 79, 69, 7, 64, 93, 29, 64, 82, 3, 74];
     const encodedEmail = [9, 82, 28, 95, 0, 57, 8, 92, 11, 5, 86, 21, 7, 29, 28, 15, 70];
     const key = 'k3y';
