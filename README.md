@@ -24,6 +24,7 @@ Google Fonts or another third-party service.
 | `assets/resume.css` | Typography, layout, mobile adjustments, and print styles |
 | `assets/contact.js` | Obfuscated phone/email values and contact reveal behavior |
 | `assets/education.js` | Optional GPA display through the `?gpa=1` URL flag |
+| `assets/entrance.js` | Bounded font loading, stable fallback selection, and header-first entrance sequencing |
 | `assets/print.js` | Suggested PDF filename through the document title during printing |
 | `assets/fonts/` | Local fonts |
 | `assets/images/` | Decorative images |
@@ -46,16 +47,24 @@ Letter-size print layouts after wording changes.
 
 ### Section entrance animation
 
-On page load, Education, Skills, Experience, and Publications fade in from 16px
-below their resting positions using one continuous overshoot easing curve,
-with no intermediate motion keyframes or extra rebounds. Each animation lasts 540ms; start delays are
-0, 75, 150, and 225ms respectively, completing the wave in 765ms.
-The CSS-only animation runs once per load, not on scroll, and does not move
-surrounding content. Adjust `section-entrance` and the section `animation-delay`
-rules in `assets/resume.css` to tune the effect.
+The head preloads the three local font files. `assets/entrance.js` runs in the head
+before the body is parsed; keep it synchronous so the initial loading state is set
+before content can paint. After DOM readiness, it waits up to 1,200ms for fonts.
+The header appears once fonts are available or that deadline expires. Unavailable
+font families use Arial for the rest of the visit, preventing late font swaps.
+The heading font also uses `font-display: swap` so text is readable without the script.
 
-Animation applies only to screens with no reduced-motion preference. Reduced
-motion and print show every section immediately without animation.
+After the header has painted, a 120ms lead precedes the section wave. Education,
+Skills, Experience, and Publications fade in from 16px below their resting
+positions using one continuous overshoot curve, with no extra rebounds. Each
+animation lasts 540ms; delays are 0, 75, 150, and 225ms, completing the wave in 765ms.
+The animation runs once per page load, not on scroll. Tune font timeout and header
+lead in `assets/entrance.js`; tune motion and stagger in `assets/resume.css`.
+
+Reduced-motion users get the same header-first loading sequence without movement.
+Print bypasses the loading visibility rules and animation, even while fonts are
+pending. If JavaScript is disabled or the entrance script cannot load, content
+stays visible with no entrance animation.
 
 ### Optional GPAs
 
