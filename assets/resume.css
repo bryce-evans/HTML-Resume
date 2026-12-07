@@ -20,6 +20,7 @@
     font-family: zona;
     src: url('fonts/zona-extrabold.otf') format('opentype');
     font-weight: 900;
+    font-display: swap;
 }
 
 @font-face {
@@ -278,8 +279,16 @@ aside a,
     grid-column: 1 / -1;
 }
 
+@media screen {
+    html[data-entrance="loading"] .header-container,
+    html[data-entrance="loading"] .main-container,
+    html[data-entrance="header"] .main-container {
+        visibility: hidden;
+    }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
-    .resume-sections>section {
+    :where(html[data-entrance="ready"]) .resume-sections>section {
         animation: section-entrance 540ms cubic-bezier(.34, 1.56, .64, 1) backwards;
         animation-delay: 0ms;
     }
