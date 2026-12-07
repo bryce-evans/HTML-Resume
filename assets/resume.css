@@ -119,6 +119,18 @@ a:focus-visible,
     margin: 0 5%;
 }
 
+.home-link {
+    display: block;
+    width: fit-content;
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+.home-link:not([href]),
+.home-link[href=""] {
+    display: none;
+}
+
 .resume-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -140,7 +152,7 @@ a:focus-visible,
     grid-column: 1;
     grid-row: 2;
     font-size: 12pt;
-    font-weight: 300;
+    font-weight: 400;
     margin: 0;
 }
 
@@ -156,19 +168,18 @@ aside p {
     margin: 0;
 }
 
-aside a,
-.contact-reveal {
-    font-weight: 700;
-    color: var(--color-text-light);
-}
-
 .contact-reveal {
     padding: 0;
     border: 0;
     background: none;
     font: inherit;
-    font-weight: 700;
     cursor: pointer;
+}
+
+aside a,
+.contact-reveal {
+    font-weight: 700;
+    color: var(--color-text-light);
 }
 
 .contact-reveal:hover {
@@ -270,13 +281,14 @@ ul li {
 }
 
 ul li::before {
-    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3mm' height='3mm' viewBox='0 -.75 4 4'%3E%3Cpath fill='%2300a4d2' stroke='%2300a4d2' stroke-width='.5' stroke-linejoin='round' d='M.58698324 2.0154085 2.0697206 1.3419289 .58698324 .67381394Z'/%3E%3C/svg%3E");
-    font-size: 8px;
-    display: inline-block;
-    min-width: 2em;
-    margin-left: -1.5em;
+    content: '';
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -.658 4 4'%3E%3Cpath fill='%2300a4d2' stroke='%2300a4d2' stroke-width='.5' stroke-linejoin='round' d='M.58698324 2.0154085 2.0697206 1.3419289 .58698324 .67381394Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    width: .875em;
+    height: .875em;
     position: absolute;
-    margin-top: 3px;
+    left: -1em;
+    top: .5lh;
+    transform: translateY(-50%);
 }
 
 .indent {
@@ -289,14 +301,11 @@ ul li::before {
     padding-left: 1.5em;
 }
 
-.hanging-indent::before {
-    margin-left: 1em;
-}
-
 .updated-date {
     font-style: italic;
     color: var(--color-text-muted);
     font-size: 12px;
+    text-align: right;
     margin-top: 2em;
 }
 
@@ -347,7 +356,7 @@ ul li::before {
         margin: 0;
     }
     .resume-header {
-        margin-bottom: 16px;
+        margin-bottom: 8px;
     }
     .title {
         font-size: 28pt;
@@ -360,7 +369,7 @@ ul li::before {
         line-height: 1.2;
     }
     .resume-sections {
-        gap: 14px 4%;
+        gap: 6px 4%;
     }
     .main-container {
         padding-bottom: 0;
@@ -388,12 +397,8 @@ ul li::before {
     .publication-heading {
         font-size: 11pt;
     }
-    ul li::before {
-        margin-top: 2px;
-    }
     .updated-date {
         margin-top: 10px;
-        text-align: right;
         font-size: 9px;
     }
 }

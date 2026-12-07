@@ -36,8 +36,18 @@ single `<main>` landmark and document language when editing the structure.
 The section grid stacks on narrow screens; entry headings and dates can wrap
 without overlapping. `.no-print` content remains visible on screen and is omitted
 only from the PDF.
+The “Updated” date sits below the content, aligned to the right on screen and in print.
+
+Custom list bullets scale with the text and are centered on the first line using
+line-height units, including wrapped entries and print styles.
+Keep accomplishment bullets concise; check line wrapping in both desktop and
+Letter-size print layouts after wording changes.
 
 ### Update contact details
+
+Contact links and reveal buttons explicitly use bold text. The stylesheet URL in
+`index.html` includes a version query; bump it when deployed style changes need to
+bypass cached CSS.
 
 Contact values use XOR obfuscation to discourage basic text scrapers. This is not
 secrecy or encryption that protects against a determined scraper: the values,
@@ -83,6 +93,10 @@ also reveal on hover. Printing reveals both contacts; they stay revealed afterwa
 Do not hide overflowing content to force one page. If content grows, adjust the
 layout deliberately or allow another page. Keep generated PDFs outside the repo.
 
+Print-only header and section gaps are tighter than the screen layout to keep
+the restored Cruise and Zoox accomplishments and the “Updated” date on one page
+without reducing text size.
+
 ## Asset provenance and licenses
 
 | Asset | Source and redistribution status |
@@ -118,6 +132,23 @@ Publish `index.html` and the complete `assets/` directory together to the chosen
 static host. Preserve their relative paths; the same files work at a domain root
 or under a subpath. No build command is needed. Update the page metadata if the
 public URL changes.
+
+### Optional Home link
+
+The `.home-link` anchor in `index.html` displays `<- Home` above the header when
+given an `href`. It is hidden without an `href` or with `href=""`, reserves no
+space while hidden, and never appears in print.
+
+The parent site's publishing step can set the attribute in the published HTML,
+without modifying the submodule's source:
+
+```html
+<a class="home-link wrapper no-print" aria-label="Home" href="/">&lt;- Home</a>
+```
+
+Use `/` for the hosting site's root or supply an absolute URL for another origin.
+The destination belongs to the parent site; the resume has no default destination
+and does not use browser history or the referrer. No JavaScript is required.
 
 ## Before publishing
 
