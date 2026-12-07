@@ -44,6 +44,19 @@ line-height units, including wrapped entries and print styles.
 Keep accomplishment bullets concise; check line wrapping in both desktop and
 Letter-size print layouts after wording changes.
 
+### Section entrance animation
+
+On page load, Education, Skills, Experience, and Publications fade in from 16px
+below their resting positions using one continuous overshoot easing curve,
+with no intermediate motion keyframes or extra rebounds. Each animation lasts 540ms; start delays are
+0, 75, 150, and 225ms respectively, completing the wave in 765ms.
+The CSS-only animation runs once per load, not on scroll, and does not move
+surrounding content. Adjust `section-entrance` and the section `animation-delay`
+rules in `assets/resume.css` to tune the effect.
+
+Animation applies only to screens with no reduced-motion preference. Reduced
+motion and print show every section immediately without animation.
+
 ### Optional GPAs
 
 GPAs are hidden by default. Append `?gpa=1` to the resume URL (or `&gpa=1`
