@@ -413,6 +413,9 @@ ul li::before {
     .resume-sections {
         grid-template-columns: minmax(0, 1fr);
     }
+    .resume-header {
+        margin-top: 52px;
+    }
     .aside-container {
         grid-column: 1;
         grid-row: 3;

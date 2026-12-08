@@ -22,8 +22,8 @@ Google Fonts or another third-party service.
 | --- | --- |
 | `index.html` | Resume content, links, metadata, and the manually maintained “Updated” date |
 | `assets/resume.css` | Typography, layout, mobile adjustments, and print styles |
-| `assets/contact.js` | Obfuscated phone/email values and contact reveal behavior |
-| `assets/education.js` | Optional GPA display through the `?gpa=1` URL flag |
+| `assets/contact.js` | Obfuscated phone/email reveal behavior and `?contact=false` LinkedIn replacement |
+| `assets/education.js` | Optional GPA display through the `?gpa=true` URL flag |
 | `assets/entrance.js` | Bounded font loading, stable fallback selection, and header-first entrance sequencing |
 | `assets/print.js` | Suggested PDF filename through the document title during printing |
 | `assets/fonts/` | Local fonts |
@@ -38,6 +38,8 @@ single `<main>` landmark and document language when editing the structure.
 The section grid stacks on narrow screens; entry headings and dates can wrap
 without overlapping. `.no-print` content remains visible on screen and is omitted
 only from the PDF.
+At screen widths up to 600px, the header has a 52px top margin to leave room below
+the Home link, which stays at the top. Desktop and print header spacing are unchanged.
 The “Updated” date sits below the content, aligned to the right on screen and hidden in print.
 
 Custom list bullets scale with the text and are centered on the first line using
@@ -66,23 +68,30 @@ Print bypasses the loading visibility rules and animation, even while fonts are
 pending. If JavaScript is disabled or the entrance script cannot load, content
 stays visible with no entrance animation.
 
-### Optional GPAs
+### Display query parameters
 
-GPAs are hidden by default. Append `?gpa=1` to the resume URL (or `&gpa=1`
-if it already has query parameters) to show M.Eng. GPA 4.0 and B.S. GPA 3.6.
-The flag applies to both screen and print; absent or other values keep GPAs
-hidden. Revealing them requires JavaScript. The values remain in the HTML source,
-so this is a display option, not a privacy control.
+| Parameter | Behavior |
+| --- | --- |
+| `gpa=true` | Show M.Eng. GPA 4.0 and B.S. GPA 3.6. Absent or other values keep GPAs hidden. |
+| `contact=false` | Replace phone/email controls with “LinkedIn @bryce-e”, linked to `https://www.linkedin.com/in/bryce-e/`. The website link remains visible. Absent or other values retain normal phone/email behavior. |
+
+Combine the options as `?gpa=true&contact=false`, or append them with `&` to
+existing query parameters. Values are case-sensitive; `gpa=true` replaces the old
+`gpa=1` flag. Both options require JavaScript and apply to screen and print.
+With `contact=false`, printing does not reveal phone or email.
+
+These are display options, not privacy controls: GPAs remain in the HTML source,
+and the publicly accessible contact script still contains the encoded contact values.
 
 ### Update contact details
 
-Contact links and reveal buttons explicitly use bold text. The stylesheet URL in
-`index.html` includes a version query; bump it when deployed style changes need to
-bypass cached CSS.
+Contact links and reveal buttons explicitly use bold text. The stylesheet and
+GPA/contact script URLs in `index.html` include version queries; bump the relevant
+query when publishing changes so browsers do not reuse stale CSS or display logic.
 
 Contact values use XOR obfuscation to discourage basic text scrapers. This is not
 secrecy or encryption that protects against a determined scraper: the values,
-key, and decoder are public. Printing reveals both values.
+key, and decoder are public. Printing reveals both values unless `contact=false`.
 
 Paste this authoring-only helper into the browser console; it is not shipped in
 the page runtime:
@@ -107,7 +116,8 @@ destination. Do not save real contact values in this example.
 Contact reveal requires JavaScript. Tab to “Show phone” or “Show email” and press
 Enter or Space; focus transfers to the revealed link. A first tap reveals the
 link without opening an app, and a second tap activates it. Hover-capable devices
-also reveal on hover. Printing reveals both contacts; they stay revealed afterward.
+also reveal on hover. Unless `contact=false`, printing reveals both contacts;
+they stay revealed afterward.
 
 ## Export a PDF
 
